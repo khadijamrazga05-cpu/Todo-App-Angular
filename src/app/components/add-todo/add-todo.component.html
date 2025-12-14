@@ -1,0 +1,41 @@
+<!-- src/app/components/add-todo/add-todo.component.html -->
+<div class="add-todo-container">
+  <h2>➕ Ajouter une nouvelle tâche</h2>
+  <form (ngSubmit)="onSubmit()" class="todo-form">
+    <div class="form-group">
+      <label for="title">Titre *</label>
+      <input 
+        type="text" 
+        id="title"
+        [(ngModel)]="title" 
+        name="title"
+        placeholder="Entrez le titre de la tâche"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description"
+        [(ngModel)]="description" 
+        name="description"
+        rows="3"
+        placeholder="Entrez la description de la tâche (optionnel)"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priorité</label>
+      <select id="priority" [(ngModel)]="priority" name="priority">
+        <option value="low">Basse 🟢</option>
+        <option value="medium">Moyenne 🟡</option>
+        <option value="high">Haute 🔴</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="!title.trim()" class="submit-btn">
+      Ajouter la tâche
+    </button>
+  </form>
+</div>

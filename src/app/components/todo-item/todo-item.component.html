@@ -1,0 +1,29 @@
+<!-- src/app/components/todo-item/todo-item.component.html -->
+<div class="todo-item" [class.completed]="todo.completed">
+  <div class="todo-content">
+    <div class="checkbox-container">
+      <input 
+        type="checkbox" 
+        [checked]="todo.completed"
+        (change)="onToggle()"
+        id="todo-{{todo.id}}"
+      >
+      <label for="todo-{{todo.id}}"></label>
+    </div>
+
+    <div class="todo-details">
+      <h3 [class.completed-text]="todo.completed">{{ todo.title }}</h3>
+      <p *ngIf="todo.description" class="description">{{ todo.description }}</p>
+      <div class="meta-info">
+        <span class="priority" [class]="'priority-' + todo.priority">
+          {{ getPriorityEmoji() }} {{ getPriorityText() }}
+        </span>
+        <span class="date">📅 {{ todo.createdAt | date:'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="delete-btn" (click)="onDelete()" title="Supprimer la tâche">
+    🗑️
+  </button>
+</div>

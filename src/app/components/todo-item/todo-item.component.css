@@ -1,0 +1,130 @@
+/* src/app/components/todo-item/todo-item.component.css */
+.todo-item {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-left: 5px solid #667eea;
+}
+
+.todo-item:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+  border-left-color: #48bb78;
+}
+
+.todo-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  flex: 1;
+}
+
+.checkbox-container {
+  position: relative;
+  margin-top: 5px;
+}
+
+.checkbox-container input[type="checkbox"] {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkbox-container input[type="checkbox"]:checked {
+  background: #48bb78;
+  border-color: #48bb78;
+}
+
+.checkbox-container input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.todo-details {
+  flex: 1;
+}
+
+.todo-details h3 {
+  margin: 0 0 8px 0;
+  color: #2d3748;
+  font-size: 18px;
+}
+
+.completed-text {
+  text-decoration: line-through;
+  color: #a0aec0 !important;
+}
+
+.description {
+  margin: 8px 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.meta-info {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.priority {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.priority-high {
+  background: #fed7d7;
+  color: #c53030;
+}
+
+.priority-medium {
+  background: #feebc8;
+  color: #c05621;
+}
+
+.priority-low {
+  background: #c6f6d5;
+  color: #2f855a;
+}
+
+.date {
+  color: #718096;
+}
+
+.delete-btn {
+  background: #fc8181;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #f56565;
+  transform: scale(1.1);
+}

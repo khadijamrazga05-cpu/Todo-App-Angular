@@ -1,0 +1,54 @@
+<!-- src/app/components/todo-list/todo-list.component.html -->
+<div class="todo-list-container">
+  <div class="filters">
+    <button 
+      [class.active]="filter === 'all'"
+      (click)="setFilter('all')"
+    >
+      📋 Tout
+    </button>
+    <button 
+      [class.active]="filter === 'active'"
+      (click)="setFilter('active')"
+    >
+      ⏳ Actives
+    </button>
+    <button 
+      [class.active]="filter === 'completed'"
+      (click)="setFilter('completed')"
+    >
+      ✅ Terminées
+    </button>
+  </div>
+
+  <div *ngIf="todos$ | async as todos" class="todos-wrapper">
+    <div class="stats">
+      <span class="stat-item">
+        <strong>{{ getStats(todos).total }}</strong> Total
+      </span>
+      <span class="stat-item">
+        <strong>{{ getStats(todos).active }}</strong> Actives
+      </span>
+      <span class="stat-item">
+        <strong>{{ getStats(todos).completed }}</strong> Terminées
+      </span>
+    </div>
+
+    <div *ngIf="filterTodos(todos).length > 0; else noTodos" class="todos-list">
+      <app-todo-item
+        *ngFor="let todo of filterTodos(todos)"
+        [todo]="todo"
+        (toggle)="onToggle($event)"
+        (delete)="onDelete($event)"
+      ></app-todo-item>
+    </div>
+
+    <ng-template #noTodos>
+      <div class="no-todos">
+        <div class="empty-icon">📝</div>
+        <h3>Aucune tâche</h3>
+        <p>{{ filter === 'all' ? 'Commencez par ajouter une nouvelle tâche !' : 'Aucune tâche dans cette section' }}</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
